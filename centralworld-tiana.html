@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ไปเที่ยว centralwOrld กับคนพิเศษ ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bayou: {
+                            abyss: '#051810',      // Deep Bayou Emerald Base
+                            deep: '#0c2e21',       // Rich Midnight Forest
+                            emerald: '#164432',    // Luminous Gown Emerald
+                            moss: '#1f5c44',       // Enchanted Lily Pad
+                            mint: '#6ee7b7',       // Bayou Mint Glow
+                            lime: '#a3e635',       // Firefly Lime Spark
+                            gold: '#d4af37',       // Antique New Orleans Gold
+                            champagne: '#f5d061',  // Warm Candlelight Champagne
+                            ivory: '#faf6eb',      // Soft Moonlight Ivory
+                            sage: '#bde3cf',       // Misty Bayou Sage
+                            lotus: '#f7b2c4'       // Water Lily Blossom
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        royal: ['Cinzel Decorative', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at 80% 0%, #0e3827 0%, #09261b 45%, #051810 100%);
+            background-attachment: fixed;
+            color: #faf6eb;
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Translucent Bayou Emerald Cards */
+        .bayou-card {
+            background: linear-gradient(160deg, rgba(22, 68, 50, 0.74) 0%, rgba(12, 46, 33, 0.9) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 208, 97, 0.35);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(110, 231, 183, 0.18);
+        }
+
+        .bayou-card-royal {
+            background: linear-gradient(145deg, rgba(28, 84, 62, 0.88) 0%, rgba(5, 24, 16, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(245, 208, 97, 0.68);
+            box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.75), 0 0 26px rgba(110, 231, 183, 0.16);
+        }
+
+        .gold-gradient-btn {
+            background: linear-gradient(135deg, #f5d061 0%, #d4af37 60%, #b88c1e 100%);
+            color: #051810;
+            box-shadow: 0 4px 18px rgba(245, 208, 97, 0.35);
+        }
+
+        .mint-gold-bar {
+            background: linear-gradient(90deg, #6ee7b7 0%, #a3e635 45%, #f5d061 100%);
+        }
+
+        /* Glowing Fireflies Animation */
+        @keyframes fireflyFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(0.85);
+                opacity: 0.25;
+            }
+            35% {
+                transform: translate(16px, -24px) scale(1.3);
+                opacity: 1;
+            }
+            70% {
+                transform: translate(-12px, -42px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .firefly-orb {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fef9c3 0%, #a3e635 55%, transparent 100%);
+            box-shadow: 0 0 12px 3px rgba(163, 230, 53, 0.75), 0 0 24px 6px rgba(110, 231, 183, 0.3);
+            pointer-events: none;
+            z-index: 1;
+            animation: fireflyFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        .bayou-float {
+            animation: gentleSway 4.5s infinite ease-in-out;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .evangeline-star {
+            animation: starTwinkle 2.8s infinite ease-in-out;
+        }
+
+        /* Bottom Navigation Bar Glass */
+        .bottom-nav-glass {
+            background: rgba(5, 24, 16, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(245, 208, 97, 0.4);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .nav-tab-active {
+            color: #f5d061;
+        }
+        .nav-tab-active .nav-icon-pill {
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.25) 0%, rgba(110, 231, 183, 0.2) 100%);
+            border: 1px solid rgba(245, 208, 97, 0.65);
+            box-shadow: 0 0 14px rgba(110, 231, 183, 0.3);
+        }
+
+        .deco-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .deco-divider::before,
+        .deco-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 208, 97, 0.55), transparent);
+        }
+
+        /* ===== TIANA CHARACTER ILLUSTRATIONS ===== */
+        @keyframes charFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(-1.5deg); }
+        }
+        .char-float { animation: charFloat 5s infinite ease-in-out; }
+
+        @keyframes frogHop {
+            0%, 72%, 100% { transform: translateY(0) scaleY(1); }
+            80% { transform: translateY(-14px) scaleY(1.08); }
+            88% { transform: translateY(0) scaleY(0.92); }
+        }
+        .frog-hop { animation: frogHop 4.2s infinite ease-in-out; transform-origin: bottom center; }
+
+        @keyframes rayFlit {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            25%  { transform: translate(10px, -12px) rotate(8deg); }
+            50%  { transform: translate(-6px, -20px) rotate(-6deg); }
+            75%  { transform: translate(8px, -8px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .ray-flit { animation: rayFlit 7s infinite ease-in-out; }
+
+        @keyframes princessShimmer {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(110,231,183,0.35)); }
+            50% { filter: drop-shadow(0 0 16px rgba(245,208,97,0.55)); }
+        }
+        .princess-shimmer { animation: princessShimmer 4s infinite ease-in-out; }
+
+        /* Hero scene glow sweep */
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.55; }
+            50% { opacity: 1; }
+        }
+        .hero-moon-glow { animation: heroGlow 6s infinite ease-in-out; }
+
+        /* Corner frog prince — fixed decoration */
+        .corner-frog {
+            position: fixed;
+            bottom: 86px;
+            left: 6px;
+            width: 72px;
+            height: 72px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.92;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));
+        }
+        @media (min-width: 420px) {
+            .corner-frog { left: calc(50% - 232px); }
+        }
+
+        /* Ray the firefly — fixed decoration */
+        .corner-ray {
+            position: fixed;
+            top: 128px;
+            right: 10px;
+            width: 54px;
+            height: 54px;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(163,230,53,0.65));
+        }
+        @media (min-width: 420px) {
+            .corner-ray { right: calc(50% - 228px); }
+        }
+
+        /* Large faint character art as left/right background */
+        .bg-char {
+            position: fixed;
+            bottom: 70px;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+        .bg-char svg { width: 100%; height: auto; display: block; }
+        .bg-char-left  { left: -36px;  width: 148px; opacity: 0.17; }
+        .bg-char-right { right: -30px; width: 158px; opacity: 0.17; }
+        @media (min-width: 880px) {
+            .bg-char-left  { left: calc(50% - 418px);  width: 210px; opacity: 0.33; }
+            .bg-char-right { right: calc(50% - 418px); width: 210px; opacity: 0.33; }
+        }
+
+        /* Section mascot chip */
+        .mascot-chip {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, rgba(110,231,183,0.22), rgba(245,208,97,0.18));
+            border: 1px solid rgba(245,208,97,0.5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28 relative selection:bg-bayou-champagne selection:text-bayou-abyss">
+
+    <!-- Background Character (LEFT): Princess in emerald lotus gown -->
+    <div class="bg-char bg-char-left" aria-hidden="true">
+        <svg viewBox="0 0 140 200" fill="none">
+            <defs>
+                <linearGradient id="bgGownL" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bdf07a"/>
+                    <stop offset="42%" stop-color="#5fe0ad"/>
+                    <stop offset="100%" stop-color="#124032"/>
+                </linearGradient>
+            </defs>
+            <path d="M70 92C40 108 24 152 28 186C44 180 54 184 70 190C86 184 96 180 112 186C116 152 100 108 70 92Z" fill="url(#bgGownL)"/>
+            <path d="M70 108C54 124 48 158 54 186C61 181 70 184 70 190C70 184 79 181 86 186C92 158 86 124 70 108Z" fill="#fef9c3" fill-opacity="0.42"/>
+            <path d="M70 110C66 138 66 166 68 188" stroke="#124032" stroke-width="1.5" stroke-opacity="0.4"/>
+            <path d="M58 78H82L86 100H54Z" fill="#7ccb3a"/>
+            <path d="M54 98H86L85 103H55Z" fill="#f5d061"/>
+            <path d="M58 83C48 91 44 103 49 115" stroke="#a86a42" stroke-width="6" stroke-linecap="round"/>
+            <path d="M82 83C92 91 96 103 91 115" stroke="#a86a42" stroke-width="6" stroke-linecap="round"/>
+            <g transform="translate(70 115)">
+                <path d="M0 3C-6-6-15-9-15-9C-15-9-12 3 0 5Z" fill="#f7b2c4"/>
+                <path d="M0 3C6-6 15-9 15-9C15-9 12 3 0 5Z" fill="#f9c6d4"/>
+                <circle cx="0" cy="1" r="3" fill="#f5d061"/>
+            </g>
+            <rect x="64" y="59" width="12" height="17" rx="5" fill="#9c6038"/>
+            <circle cx="70" cy="46" r="17" fill="#b5764a"/>
+            <path d="M51 48C50 25 90 25 89 48C89 33 80 26 70 26C60 26 51 33 51 48Z" fill="#2a1a12"/>
+            <ellipse cx="90" cy="45" rx="9" ry="11" fill="#2a1a12"/>
+            <circle cx="86" cy="32" r="6.5" fill="#2a1a12"/>
+            <ellipse cx="63" cy="48.5" rx="2.1" ry="2.6" fill="#241109"/>
+            <ellipse cx="77" cy="48.5" rx="2.1" ry="2.6" fill="#241109"/>
+            <path d="M66 56Q70 59 74 56" stroke="#9c4040" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <path d="M55 33L61 41L70 29L79 41L85 33L82 47H58Z" fill="#f5d061" stroke="#d4af37" stroke-width="1.1"/>
+            <circle cx="70" cy="33" r="2.6" fill="#f7b2c4"/>
+            <g transform="translate(51 41)">
+                <circle cx="0" cy="-3" r="2.4" fill="#f7b2c4"/>
+                <circle cx="-3" cy="1" r="2.4" fill="#f9c6d4"/>
+                <circle cx="3" cy="1" r="2.4" fill="#f9c6d4"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Ambient Fireflies Layer -->
+    <div id="fireflies-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="firefly-orb w-2 h-2" style="top: 14%; left: 10%; animation-duration: 5.4s;"></div>
+        <div class="firefly-orb w-2.5 h-2.5" style="top: 26%; right: 12%; animation-duration: 6.8s; animation-delay: 1s;"></div>
+        <div class="firefly-orb w-1.5 h-1.5" style="top: 48%; left: 16%; animation-duration: 6.1s; animation-delay: 2.2s;"></div>
+        <div class="firefly-orb w-2 h-2" style="top: 66%; right: 14%; animation-duration: 5.7s; animation-delay: 0.7s;"></div>
+        <div class="firefly-orb w-2 h-2" style="top: 80%; left: 22%; animation-duration: 6.6s; animation-delay: 1.8s;"></div>
+    </div>
+
+    <!-- Background Character (RIGHT): Crowned Frog Prince on a lily pad -->
+    <div class="bg-char bg-char-right" aria-hidden="true">
+        <svg viewBox="0 0 120 150" fill="none">
+            <!-- Lily pad -->
+            <ellipse cx="60" cy="128" rx="52" ry="13" fill="#1f5c44"/>
+            <ellipse cx="60" cy="125" rx="44" ry="10" fill="#2f7d5c"/>
+            <path d="M60 125L88 118" stroke="#0c2e21" stroke-width="2.5"/>
+            <!-- Frog body -->
+            <ellipse cx="60" cy="92" rx="36" ry="28" fill="#6cc24a"/>
+            <ellipse cx="60" cy="98" rx="22" ry="17" fill="#d9f0b8" fill-opacity="0.9"/>
+            <!-- Back legs -->
+            <path d="M28 104c-9 0-15 7-13 16 8 2 14-3 17-9z" fill="#5aa83e"/>
+            <path d="M92 104c9 0 15 7 13 16-8 2-14-3-17-9z" fill="#5aa83e"/>
+            <!-- Eyes -->
+            <circle cx="44" cy="58" r="13" fill="#6cc24a"/>
+            <circle cx="76" cy="58" r="13" fill="#6cc24a"/>
+            <circle cx="44" cy="58" r="8.5" fill="#faf6eb"/>
+            <circle cx="76" cy="58" r="8.5" fill="#faf6eb"/>
+            <circle cx="46" cy="60" r="4.2" fill="#0c2e21"/>
+            <circle cx="78" cy="60" r="4.2" fill="#0c2e21"/>
+            <circle cx="48" cy="58" r="1.4" fill="#fff"/>
+            <circle cx="80" cy="58" r="1.4" fill="#fff"/>
+            <!-- Smile -->
+            <path d="M42 84c8 7 28 7 36 0" stroke="#2c5c1e" stroke-width="3" stroke-linecap="round"/>
+            <!-- Golden crown -->
+            <path d="M40 40l6 8 14-11 14 11 6-8-3 16H43z" fill="#f5d061" stroke="#d4af37" stroke-width="1.2"/>
+            <circle cx="60" cy="40" r="2.6" fill="#f7b2c4"/>
+        </svg>
+    </div>
+
+    <!-- Corner Character: Friendly Firefly ("Ray") with lantern glow (top-right) -->
+    <div class="corner-ray" aria-hidden="true">
+        <svg viewBox="0 0 60 60" fill="none" class="w-full h-full ray-flit">
+            <!-- Wings -->
+            <ellipse cx="22" cy="24" rx="11" ry="7" fill="#bde3cf" fill-opacity="0.65" transform="rotate(-24 22 24)"/>
+            <ellipse cx="40" cy="24" rx="11" ry="7" fill="#bde3cf" fill-opacity="0.65" transform="rotate(24 40 24)"/>
+            <!-- Body segments -->
+            <ellipse cx="31" cy="30" rx="8" ry="11" fill="#2f2a1a"/>
+            <circle cx="31" cy="22" r="6.5" fill="#3a3320"/>
+            <!-- Glowing tail -->
+            <circle cx="31" cy="42" r="9" fill="#a3e635" fill-opacity="0.45"/>
+            <circle cx="31" cy="42" r="5.5" fill="#fef08a"/>
+            <circle cx="31" cy="42" r="2.6" fill="#fffbe6"/>
+            <!-- Face -->
+            <circle cx="28.5" cy="21" r="1.6" fill="#fef08a"/>
+            <circle cx="33.5" cy="21" r="1.6" fill="#fef08a"/>
+            <path d="M28 25c2 2 4 2 6 0" stroke="#fef08a" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Antennae -->
+            <path d="M28 16c-2-3-5-4-7-3M34 16c2-3 5-4 7-3" stroke="#3a3320" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast-box" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none w-[90%] max-w-sm">
+        <div class="bg-bayou-abyss/95 backdrop-blur-md text-bayou-ivory border border-bayou-champagne/75 px-4 py-3 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.85)] flex items-center gap-3">
+            <span class="text-lg">✨</span>
+            <p id="toast-message" class="text-xs font-medium text-bayou-champagne"></p>
+        </div>
+    </div>
+
+    <!-- CELEBRATION SURPRISE MODAL (Triggered when all steps checked OR tapping Crown/Firefly button) -->
+    <div id="celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bayou-abyss/85 backdrop-blur-md transition-opacity duration-300" onclick="closeCelebrationModal(event)">
+        <div class="bayou-card-royal rounded-3xl max-w-sm w-full p-5 text-center relative overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)]" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button onclick="closeCelebrationModal()" aria-label="ปิดหน้าต่าง" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-bayou-abyss/80 border border-bayou-gold/45 text-bayou-champagne flex items-center justify-center text-xs hover:bg-bayou-emerald transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="font-royal text-[10px] tracking-[0.22em] text-bayou-lime uppercase mt-1">
+                ★ OUR SPECIAL JOURNEY ★
+            </div>
+
+            <!-- Princess & Crowned Frog Prince on Lily Pad Illustration -->
+            <div class="my-3 flex justify-center">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-b from-bayou-emerald/90 to-bayou-abyss border-2 border-bayou-champagne/70 flex items-center justify-center shadow-[0_0_30px_rgba(163,230,53,0.28)] relative bayou-float">
+                    <svg viewBox="0 0 160 160" fill="none" class="w-36 h-36">
+                        <!-- Evening Star -->
+                        <path d="M116 24L119 32L127 35L119 38L116 46L113 38L105 35L113 32L116 24Z" fill="#f5d061"/>
+                        <circle cx="42" cy="40" r="2.2" fill="#a3e635"/>
+                        <circle cx="128" cy="64" r="2" fill="#a3e635"/>
+
+                        <!-- Water Lily Pad Base -->
+                        <ellipse cx="80" cy="130" rx="58" ry="12" fill="#6ee7b7" fill-opacity="0.85"/>
+                        <path d="M80 130L128 126" stroke="#051810" stroke-width="2"/>
+
+                        <!-- Princess in Emerald Lotus Gown (Left) -->
+                        <path d="M53 45L57 49L61 43L65 49L69 45L67.5 51H54.5L53 45Z" fill="#f5d061"/>
+                        <circle cx="61" cy="59" r="7.5" fill="#d99b72"/>
+                        <circle cx="53" cy="53" r="4.5" fill="#1e1510"/>
+                        <path d="M53 56C53 51 69 51 69 56C69 54 61 53 53 56Z" fill="#1e1510"/>
+                        <!-- Bodice & Lotus Gown -->
+                        <path d="M55 68H67L70 84H52L55 68Z" fill="#a3e635"/>
+                        <path d="M52 84C36 96 30 116 34 128C46 123 53 125 61 130C69 125 76 123 88 128C92 116 86 96 70 84H52Z" fill="#6ee7b7"/>
+                        <path d="M61 88C52 100 49 114 52 126C57 122 61 124 61 130C61 124 65 122 70 126C73 114 70 100 61 88Z" fill="#fef9c3" fill-opacity="0.7"/>
+
+                        <!-- Crowned Frog Prince (Right) -->
+                        <ellipse cx="108" cy="113" rx="14" ry="11" fill="#a3e635"/>
+                        <ellipse cx="108" cy="115" rx="8.5" ry="7" fill="#fef9c3" fill-opacity="0.75"/>
+                        <circle cx="101" cy="102" r="4.5" fill="#a3e635"/>
+                        <circle cx="115" cy="102" r="4.5" fill="#a3e635"/>
+                        <circle cx="101" cy="102" r="2" fill="#051810"/>
+                        <circle cx="115" cy="102" r="2" fill="#051810"/>
+                        <path d="M102 111C104.5 113.8 111.5 113.8 114 111" stroke="#051810" stroke-width="1.8" stroke-linecap="round"/>
+                        <!-- Tiny Golden Crown -->
+                        <path d="M103 94L105.5 97.5L108 92.5L110.5 97.5L113 94L112 99.5H104L103 94Z" fill="#f5d061"/>
+
+                        <!-- Floating Pink Water Lily -->
+                        <path d="M84 126C87 121 91 120 94 124C91 126 87 127 84 126Z" fill="#f7b2c4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 id="modal-title" class="text-lg font-bold text-bayou-champagne">
+                ขอให้เป็นวันที่น่ารักที่สุดของเราสองคน 💚
+            </h3>
+            <p id="modal-subtitle" class="text-xs text-bayou-ivory/90 leading-relaxed mt-1.5">
+                ทุกก้าวที่เดินไปด้วยกันในวันนี้คือความทรงจำแสนพิเศษ ขอให้รอยยิ้มและดวงดาวส่องสว่างตลอดทั้งทริปเลยนะ ✨
+            </p>
+
+            <div class="mt-4 flex gap-2">
+                <button onclick="sprinkleFireflies()" class="flex-1 bg-bayou-emerald hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/50 text-xs font-semibold py-2.5 px-3 rounded-xl transition active:scale-95">
+                    โปรยแสงหิ่งห้อย ✨
+                </button>
+                <button onclick="closeCelebrationModal()" class="flex-1 gold-gradient-btn text-xs font-bold py-2.5 px-3 rounded-xl transition active:scale-95">
+                    ลุยเที่ยวกันต่อ ♥
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY TOP COMPACT HEADER -->
+    <header class="sticky top-0 z-40 bg-bayou-abyss/88 backdrop-blur-lg border-b border-bayou-gold/35 px-4 py-3 shadow-lg">
+        <div class="max-w-md mx-auto">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Crown & Water Lily Emblem + Title -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-bayou-emerald to-bayou-abyss border border-bayou-champagne/65 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(110,231,183,0.25)]">
+                        <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+                            <path d="M11.5 11L14.5 14L18 9L21.5 14L24.5 11L23.2 16.2H12.8L11.5 11Z" fill="#f5d061"/>
+                            <path d="M18 17C19.8 20.5 23.5 21.5 27 21.5C23.5 23.8 22.5 26.8 24.5 30C21 27.8 18 27.8 18 27.8C18 27.8 15 27.8 11.5 30C13.5 26.8 12.5 23.8 9 21.5C12.5 21.5 16.2 20.5 18 17Z" fill="#6ee7b7"/>
+                            <circle cx="18" cy="23.5" r="2.2" fill="#f7b2c4"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-royal text-[9px] tracking-[0.22em] text-bayou-champagne/90 uppercase leading-none mb-1">
+                            OUR SPECIAL JOURNEY
+                        </p>
+                        <h1 class="text-sm sm:text-base font-bold text-bayou-ivory tracking-wide leading-tight truncate">
+                            ไปเที่ยว centralwOrld กับคนพิเศษ
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Crown / Firefly Celebration Button + Progress Pill -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openCelebrationModal(false)" title="เปิดการ์ดอวยพร & โปรยละอองหิ่งห้อย" class="w-9 h-9 rounded-full bg-bayou-emerald/90 border border-bayou-champagne/60 flex items-center justify-center text-bayou-champagne text-sm active:scale-90 transition shadow-[0_0_14px_rgba(245,208,97,0.35)]">
+                        <span class="evangeline-star">👑</span>
+                    </button>
+                    <div class="bg-bayou-deep/95 border border-bayou-gold/45 px-2.5 py-1 rounded-full">
+                        <span id="progress-badge" class="text-[11px] font-semibold text-bayou-champagne">0 / 4 จุด</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Selected Lunch Pill Bar right under Header -->
+            <div class="mt-2.5 flex items-center gap-2">
+                <button onclick="switchTab('lunch')" class="flex-1 bg-bayou-deep/90 hover:bg-bayou-emerald/80 border border-bayou-gold/40 rounded-full px-3 py-1.5 flex items-center justify-between text-[11px] transition">
+                    <span class="text-bayou-mint font-medium flex items-center gap-1.5 shrink-0">
+                        <span>🍽️</span> มื้อเที่ยงวันนี้:
+                    </span>
+                    <span id="header-lunch-label" class="font-semibold text-bayou-champagne truncate ml-2">
+                        ยังไม่ได้เลือก (แตะเพื่อเลือก ➔)
+                    </span>
+                </button>
+            </div>
+
+            <!-- Luminous Mint & Gold Progress Bar -->
+            <div class="mt-2 w-full h-1.5 bg-bayou-deep rounded-full overflow-hidden border border-bayou-gold/25">
+                <div id="progress-bar" class="mint-gold-bar h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-md mx-auto px-4 pt-4 relative z-10">
+
+        <!-- ========================================================== -->
+        <!-- TAB 1: เส้นทาง (TIMELINE & CHECKLIST)                        -->
+        <!-- ========================================================== -->
+        <section id="tab-route" class="tab-panel space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-sm font-bold text-bayou-champagne flex items-center gap-2">
+                    <span class="text-bayou-mint">✦</span> เส้นทาง & เช็คอินของเราวันนี้
+                </h2>
+                <button onclick="resetAllProgress()" class="text-[11px] text-bayou-sage/75 hover:text-bayou-champagne underline">
+                    รีเซ็ตเช็คอิน
+                </button>
+            </div>
+
+            <div id="timeline-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 2: มื้อเที่ยง (6 RESTAURANTS & STAR RANDOMIZER)          -->
+        <!-- ========================================================== -->
+        <section id="tab-lunch" class="tab-panel hidden space-y-4">
+            <!-- Wish Upon A Star Randomizer Card -->
+            <div class="bayou-card-royal rounded-3xl p-4 text-center relative overflow-hidden">
+                <!-- Princess cutout (frameless) -->
+                <div class="flex justify-center mb-0.5">
+                    <div class="char-float" style="filter: drop-shadow(0 10px 12px rgba(0,0,0,0.45));">
+                        <svg viewBox="0 0 140 200" fill="none" class="w-24 h-auto princess-shimmer">
+                            <defs>
+                                <linearGradient id="pxGown" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#bdf07a"/>
+                                    <stop offset="42%" stop-color="#5fe0ad"/>
+                                    <stop offset="100%" stop-color="#124032"/>
+                                </linearGradient>
+                                <radialGradient id="pxHalo" cx="50%" cy="34%" r="60%">
+                                    <stop offset="0%" stop-color="#f5d061" stop-opacity="0.38"/>
+                                    <stop offset="100%" stop-color="#f5d061" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <ellipse cx="70" cy="104" rx="60" ry="86" fill="url(#pxHalo)"/>
+
+                            <!-- Skirt -->
+                            <path d="M70 92C40 108 24 152 28 186C44 180 54 184 70 190C86 184 96 180 112 186C116 152 100 108 70 92Z" fill="url(#pxGown)"/>
+                            <path d="M70 108C54 124 48 158 54 186C61 181 70 184 70 190C70 184 79 181 86 186C92 158 86 124 70 108Z" fill="#fef9c3" fill-opacity="0.42"/>
+                            <path d="M70 110C66 138 66 166 68 188" stroke="#124032" stroke-width="1.5" stroke-opacity="0.4"/>
+                            <path d="M46 132C42 154 44 174 50 185" stroke="#124032" stroke-width="1.3" stroke-opacity="0.35"/>
+                            <path d="M94 132C98 154 96 174 90 185" stroke="#124032" stroke-width="1.3" stroke-opacity="0.35"/>
+                            <path d="M28 186q8-8 16 0 8-8 13 0" stroke="#a3e635" stroke-width="1.4" stroke-opacity="0.5" fill="none"/>
+                            <path d="M83 186q8-8 13 0 8-8 16 0" stroke="#a3e635" stroke-width="1.4" stroke-opacity="0.5" fill="none"/>
+
+                            <!-- Bodice -->
+                            <path d="M58 78H82L86 100H54Z" fill="#7ccb3a"/>
+                            <path d="M58 78H82L83 85H57Z" fill="#124032" fill-opacity="0.3"/>
+                            <path d="M60 78Q70 85 80 78Q70 82 60 78Z" fill="#124032" fill-opacity="0.35"/>
+                            <path d="M54 98H86L85 103H55Z" fill="#f5d061"/>
+
+                            <!-- Arms (warm brown) -->
+                            <path d="M58 83C48 91 44 103 49 115" stroke="#a86a42" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M82 83C92 91 96 103 91 115" stroke="#a86a42" stroke-width="6" stroke-linecap="round"/>
+
+                            <!-- Water lily in hands -->
+                            <g transform="translate(70 115)">
+                                <path d="M0 3C-6-6-15-9-15-9C-15-9-12 3 0 5Z" fill="#f7b2c4"/>
+                                <path d="M0 3C6-6 15-9 15-9C15-9 12 3 0 5Z" fill="#f9c6d4"/>
+                                <path d="M0 5C-3-5-5-11-5-11C-5-11-4 1 0 5Z" fill="#fbd9e2"/>
+                                <path d="M0 5C3-5 5-11 5-11C5-11 4 1 0 5Z" fill="#fde4ea"/>
+                                <circle cx="0" cy="1" r="3" fill="#f5d061"/>
+                            </g>
+
+                            <!-- Neck -->
+                            <rect x="64" y="59" width="12" height="17" rx="5" fill="#9c6038"/>
+
+                            <!-- Head -->
+                            <circle cx="70" cy="46" r="17" fill="#b5764a"/>
+                            <path d="M51 48C50 25 90 25 89 48C89 33 80 26 70 26C60 26 51 33 51 48Z" fill="#2a1a12"/>
+                            <ellipse cx="90" cy="45" rx="9" ry="11" fill="#2a1a12"/>
+                            <circle cx="86" cy="32" r="6.5" fill="#2a1a12"/>
+                            <path d="M52 44C57 35 68 33 74 39" stroke="#1c110a" stroke-width="2.4" stroke-linecap="round"/>
+
+                            <!-- Face -->
+                            <path d="M60 44q3-2.5 6 0" stroke="#2a1a12" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M74 44q3-2.5 6 0" stroke="#2a1a12" stroke-width="1.5" stroke-linecap="round"/>
+                            <ellipse cx="63" cy="48.5" rx="2.1" ry="2.6" fill="#241109"/>
+                            <ellipse cx="77" cy="48.5" rx="2.1" ry="2.6" fill="#241109"/>
+                            <circle cx="63.7" cy="47.8" r="0.7" fill="#fff"/>
+                            <circle cx="77.7" cy="47.8" r="0.7" fill="#fff"/>
+                            <path d="M69 50q1 2.4 2 0" stroke="#8a5330" stroke-width="1" stroke-linecap="round" fill="none"/>
+                            <path d="M66 56Q70 59 74 56" stroke="#9c4040" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                            <circle cx="58" cy="52" r="3" fill="#f7b2c4" fill-opacity="0.45"/>
+                            <circle cx="82" cy="52" r="3" fill="#f7b2c4" fill-opacity="0.45"/>
+                            <circle cx="53" cy="54" r="1.5" fill="#f5d061"/>
+                            <circle cx="87" cy="54" r="1.5" fill="#f5d061"/>
+
+                            <!-- Tiara -->
+                            <path d="M55 33L61 41L70 29L79 41L85 33L82 47H58Z" fill="#f5d061" stroke="#d4af37" stroke-width="1.1"/>
+                            <circle cx="70" cy="33" r="2.6" fill="#f7b2c4"/>
+                            <circle cx="61" cy="39" r="1.4" fill="#6ee7b7"/>
+                            <circle cx="79" cy="39" r="1.4" fill="#6ee7b7"/>
+
+                            <!-- Flower by ear -->
+                            <g transform="translate(51 41)">
+                                <circle cx="0" cy="-3" r="2.4" fill="#f7b2c4"/>
+                                <circle cx="-3" cy="1" r="2.4" fill="#f9c6d4"/>
+                                <circle cx="3" cy="1" r="2.4" fill="#f9c6d4"/>
+                                <circle cx="0" cy="0" r="1.6" fill="#f5d061"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="font-royal text-[10px] tracking-[0.2em] text-bayou-mint uppercase">
+                    ★ Wish Upon A Star ★
+                </div>
+                <h2 class="text-base font-bold text-bayou-champagne mt-1">
+                    มื้อเที่ยงที่ centralwOrld ทานร้านไหนดี?
+                </h2>
+                <p class="text-xs text-bayou-sage mt-0.5">
+                    กดดูรูปเมนูด้านล่าง หรือให้ดวงดาวช่วยสุ่มร้านให้เราสองคน
+                </p>
+
+                <!-- Selected Lunch Highlight Box -->
+                <div id="lunch-selected-banner" class="mt-3 bg-bayou-abyss/90 border border-bayou-champagne/70 rounded-2xl p-3 hidden">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 text-left">
+                            <span class="text-[10px] uppercase tracking-wider text-bayou-lime font-semibold">
+                                ♥ ร้านมื้อเที่ยงที่เลือกไว้
+                            </span>
+                            <p id="lunch-selected-name" class="text-base font-bold text-bayou-champagne mt-0.5 truncate"></p>
+                            <p id="lunch-selected-zone" class="text-[11px] text-bayou-ivory/85 truncate"></p>
+                        </div>
+                        <button onclick="clearLunch()" aria-label="เคลียร์ร้านที่เลือก" class="shrink-0 bg-bayou-abyss/80 hover:bg-bayou-emerald text-bayou-lotus border border-bayou-lotus/55 text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 transition active:scale-95">
+                            <i class="fa-solid fa-xmark"></i> เคลียร์
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="spinStarRandomizer()" class="mt-3 w-full gold-gradient-btn font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> ให้ดาวนำทางสุ่มร้านให้ ✨
+                </button>
+            </div>
+
+            <!-- 6 Restaurant Cards Container -->
+            <div id="lunch-cards-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 3: จุดเช็คอิน (6 HIGHLIGHT & SOUVENIR SPOTS)             -->
+        <!-- ========================================================== -->
+        <section id="tab-spots" class="tab-panel hidden space-y-4">
+            <div class="px-1 flex items-center gap-2.5">
+                <span class="mascot-chip char-float">
+                    <svg viewBox="0 0 34 34" class="w-6 h-6">
+                        <ellipse cx="17" cy="21" rx="12" ry="9" fill="#6cc24a"/>
+                        <ellipse cx="17" cy="23" rx="7" ry="5.5" fill="#d9f0b8" fill-opacity="0.9"/>
+                        <circle cx="11" cy="11" r="5" fill="#6cc24a"/>
+                        <circle cx="23" cy="11" r="5" fill="#6cc24a"/>
+                        <circle cx="11" cy="11" r="3" fill="#faf6eb"/>
+                        <circle cx="23" cy="11" r="3" fill="#faf6eb"/>
+                        <circle cx="12" cy="12" r="1.5" fill="#0c2e21"/>
+                        <circle cx="24" cy="12" r="1.5" fill="#0c2e21"/>
+                        <path d="M10 19c4 3 10 3 14 0" stroke="#2c5c1e" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M9 5l2 3 6-5 6 5 2-3-1 6H10z" fill="#f5d061"/>
+                    </svg>
+                </span>
+                <h2 class="text-sm font-bold text-bayou-champagne flex items-center gap-2">
+                    พิกัดจุดเช็คอิน & ร้านของฝากทั้งหมด
+                </h2>
+                <p class="text-[11px] text-bayou-sage mt-0.5">
+                    รวมพิกัดชั้น โซน วิธีเดิน และปุ่มค้นหารูปบรรยากาศใน Google
+                </p>
+            </div>
+
+            <div id="spots-cards-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TAB 4: การเดินทาง (TRANSIT GUIDE & FLOOR-BY-FLOOR TIPS)     -->
+        <!-- ========================================================== -->
+        <section id="tab-transit" class="tab-panel hidden space-y-4">
+            <div class="px-1">
+                <h2 class="text-sm font-bold text-bayou-champagne flex items-center gap-2">
+                    <span class="text-bayou-mint">✦</span> สรุปสเต็ปการเดินทาง & เคล็ดลับเดินห้าง
+                </h2>
+                <p class="text-[11px] text-bayou-sage mt-0.5">
+                    ดูง่ายๆ ระหว่างต่อรถเมล์ รถไฟฟ้า และทางเชื่อม Skywalk
+                </p>
+            </div>
+
+            <!-- Step 1: Bus 2-31E (166) -->
+            <div class="bayou-card rounded-3xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="gold-gradient-btn text-xs font-bold px-3 py-1 rounded-full">ช่วงที่ 1 • 09:30 น.</span>
+                    <span class="text-[11px] text-bayou-mint font-medium">⏱️ ประมาณ 45–60 นาที</span>
+                </div>
+                <h3 class="text-base font-bold text-bayou-ivory flex items-center gap-2">
+                    <span>🚌</span> โรบินสัน ศรีสมาน ➔ อนุสาวรีย์ชัยฯ
+                </h3>
+                <ul class="space-y-1.5 text-xs text-bayou-ivory/90 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>รอขึ้นรถเมล์ปรับอากาศสาย <strong>2-31E (166 ศรีสมาน - อนุสาวรีย์ชัยฯ)</strong> เส้นทางขึ้นทางด่วน</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>ลงป้าย <strong>อนุสาวรีย์ชัยสมรภูมิ (เกาะพหลโยธิน)</strong> แล้วเดินขึ้น Skywalk เชื่อมเข้าสถานี BTS อนุสาวรีย์ชัยฯ (N3) ได้ทันที</span>
+                    </li>
+                </ul>
+                <a href="https://www.google.com/maps/search/?api=1&query=Robinson+Lifestyle+Srisamarn" target="_blank" rel="noopener noreferrer" class="mt-1 w-full bg-bayou-emerald/90 hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/40 text-xs font-medium py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-location-dot text-bayou-lotus"></i> เปิดแผนที่ โรบินสัน ศรีสมาน
+                </a>
+            </div>
+
+            <!-- Step 2: BTS Victory Monument -> Phrom Phong -->
+            <div class="bayou-card rounded-3xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="gold-gradient-btn text-xs font-bold px-3 py-1 rounded-full">ช่วงที่ 2 • 10:45 น.</span>
+                    <span class="text-[11px] text-bayou-mint font-medium">⏱️ BTS ~18 นาที + เดิน 5 นาที</span>
+                </div>
+                <h3 class="text-base font-bold text-bayou-ivory flex items-center gap-2">
+                    <span>🚆</span> BTS อนุสาวรีย์ฯ ➔ พร้อมพงษ์ (EmSphere)
+                </h3>
+                <ul class="space-y-1.5 text-xs text-bayou-ivory/90 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>ขึ้น BTS สายสุขุมวิท (ปลายทางเคหะฯ) จาก <strong>อนุสาวรีย์ชัยฯ (N3) ➔ พร้อมพงษ์ (E5)</strong> ทั้งหมด 8 สถานี</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>ออก <strong>ทางออก 6</strong> เดินตาม Skywalk ตรงไปประมาณ 300–400 เมตร เชื่อมเข้า <strong>EmSphere</strong> ร้าน <strong>Butterbear Cafe</strong> อยู่ที่ <strong>ชั้น G</strong></span>
+                    </li>
+                </ul>
+                <a href="https://www.google.com/maps/search/?api=1&query=EmSphere+Bangkok" target="_blank" rel="noopener noreferrer" class="mt-1 w-full bg-bayou-emerald/90 hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/40 text-xs font-medium py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-location-dot text-bayou-lotus"></i> เปิดแผนที่ EmSphere
+                </a>
+            </div>
+
+            <!-- Step 3: BTS Phrom Phong -> Chit Lom -->
+            <div class="bayou-card rounded-3xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="gold-gradient-btn text-xs font-bold px-3 py-1 rounded-full">ช่วงที่ 3 • 12:00 น.</span>
+                    <span class="text-[11px] text-bayou-mint font-medium">⏱️ BTS ~9 นาที + เดิน 5 นาที</span>
+                </div>
+                <h3 class="text-base font-bold text-bayou-ivory flex items-center gap-2">
+                    <span>🏰</span> BTS พร้อมพงษ์ ➔ ชิดลม (centralwOrld)
+                </h3>
+                <ul class="space-y-1.5 text-xs text-bayou-ivory/90 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>นั่ง BTS ย้อนกลับมาฝั่งคูคต จาก <strong>พร้อมพงษ์ (E5) ➔ ชิดลม (E1)</strong> ทั้งหมด 4 สถานี</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-bayou-lime">✦</span>
+                        <span>ออก <strong>ทางออก 6 (หรือทางออก 1)</strong> เดินบน Ratchaprasong Skywalk ประมาณ 250 เมตร (~5 นาที) เชื่อมเข้าตัวห้างได้เลย</span>
+                    </li>
+                </ul>
+                <a href="https://www.google.com/maps/search/?api=1&query=centralwOrld+Bangkok" target="_blank" rel="noopener noreferrer" class="mt-1 w-full bg-bayou-emerald/90 hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/40 text-xs font-medium py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-location-dot text-bayou-lotus"></i> เปิดแผนที่ centralwOrld
+                </a>
+            </div>
+
+            <!-- Step 4: Smart Floor Order Inside centralwOrld -->
+            <div class="bayou-card-royal rounded-3xl p-4 space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🗺️</span>
+                    <h3 class="text-sm font-bold text-bayou-champagne">ลำดับเดินไล่ชั้นใน centralwOrld แบบไม่เดินย้อน</h3>
+                </div>
+                <div class="bg-bayou-abyss/75 border border-bayou-gold/30 rounded-2xl p-3 space-y-2 text-xs text-bayou-ivory/90">
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="text-bayou-mint font-semibold shrink-0">1. ชั้น 6</span>
+                        <span class="text-right">ทานมื้อเที่ยง (5 ร้านหลัก) + แวะ Pokémon Center</span>
+                    </div>
+                    <div class="border-t border-bayou-gold/15 pt-2 flex items-start justify-between gap-2">
+                        <span class="text-bayou-mint font-semibold shrink-0">2. ชั้น 3</span>
+                        <span class="text-right">ซื้อของฝาก Kyoto Onimaru (Nippon Avenue) + ของหวาน Pancake Cafe (Atrium)</span>
+                    </div>
+                    <div class="border-t border-bayou-gold/15 pt-2 flex items-start justify-between gap-2">
+                        <span class="text-bayou-mint font-semibold shrink-0">3. ชั้น 2</span>
+                        <span class="text-right">เดินเล่นช้อปปิ้ง ZARA (โซน Central Court ใกล้บันไดเลื่อน)</span>
+                    </div>
+                    <div class="border-t border-bayou-gold/15 pt-2 flex items-start justify-between gap-2">
+                        <span class="text-bayou-mint font-semibold shrink-0">4. ชั้น 1 ลานหน้าห้าง</span>
+                        <span class="text-right">ถ่ายรูปบ้านดิสนีย์ช่วง 16:30–18:00 น. แสงสวยและเปิดไฟโรแมนติกสุด</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER NOTE -->
+        <footer class="pt-6 pb-4 text-center space-y-1.5">
+            <div class="deco-divider text-bayou-champagne text-[11px] font-royal tracking-widest">
+                <span>✦ EVANGELINE'S WISH ✦</span>
+            </div>
+            <p class="text-[11px] text-bayou-sage/85">
+                ขอให้วันนี้เป็นวันที่น่ารักและมีความสุขที่สุดของเราสองคน 💚✨
+            </p>
+        </footer>
+    </main>
+
+    <!-- FIXED 4-TAB BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bottom-nav-glass px-2 py-2">
+        <div class="max-w-md mx-auto grid grid-cols-4 gap-1">
+            <button onclick="switchTab('route')" id="nav-route" class="nav-btn nav-tab-active flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <div class="nav-icon-pill w-11 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-route text-xs"></i>
+                </div>
+                <span class="text-[11px] font-semibold">เส้นทาง</span>
+            </button>
+
+            <button onclick="switchTab('lunch')" id="nav-lunch" class="nav-btn text-bayou-sage/80 hover:text-bayou-champagne flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <div class="nav-icon-pill w-11 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-utensils text-xs"></i>
+                </div>
+                <span class="text-[11px] font-medium">มื้อเที่ยง</span>
+            </button>
+
+            <button onclick="switchTab('spots')" id="nav-spots" class="nav-btn text-bayou-sage/80 hover:text-bayou-champagne flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <div class="nav-icon-pill w-11 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-camera-retro text-xs"></i>
+                </div>
+                <span class="text-[11px] font-medium">จุดเช็คอิน</span>
+            </button>
+
+            <button onclick="switchTab('transit')" id="nav-transit" class="nav-btn text-bayou-sage/80 hover:text-bayou-champagne flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+                <div class="nav-icon-pill w-11 h-7 rounded-full flex items-center justify-center mb-0.5 transition">
+                    <i class="fa-solid fa-train-subway text-xs"></i>
+                </div>
+                <span class="text-[11px] font-medium">การเดินทาง</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // ==========================================
+        // DATA: 4 TIMELINE PHASES, 6 RESTAURANTS & 6 SPOTS
+        // ==========================================
+        const timelinePhases = [
+            {
+                id: 'phase-1',
+                time: '09:30 น.',
+                duration: 'เดินทาง ~45–60 นาที',
+                title: 'ออกเดินทางจาก โรบินสัน ศรีสมาน',
+                subtitle: 'รถเมล์สาย 2-31E (166 ศรีสมาน) ➔ อนุสาวรีย์ชัยฯ ➔ BTS พร้อมพงษ์',
+                icon: '🚌',
+                image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'ขึ้นรถเมล์สาย <strong>2-31E (166 ศรีสมาน)</strong> ขึ้นทางด่วนลงป้าย <strong>อนุสาวรีย์ชัยฯ (เกาะพหลโยธิน)</strong> ใช้เวลาประมาณ 45–60 นาที',
+                    'เดินขึ้น Skywalk เชื่อมเข้า <strong>BTS อนุสาวรีย์ชัยฯ (N3)</strong> นั่งไปลง <strong>สถานีพร้อมพงษ์ (E5)</strong>'
+                ],
+                tip: 'ช่วงเช้าบนทางด่วนค่อนข้างคล่องตัว ลงป้ายเกาะพหลโยธินแล้วเดินขึ้น Skywalk ต่อ BTS ได้เลยไม่ร้อน',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Robinson+Lifestyle+Srisamarn'
+            },
+            {
+                id: 'phase-2',
+                time: '10:45 น.',
+                duration: 'BTS ~18 นาที + เดิน 5 นาที',
+                title: 'Butterbear Cafe at EmSphere (ชั้น G)',
+                subtitle: 'BTS พร้อมพงษ์ ทางออก 6 เดิน Skywalk 300–400 ม.',
+                icon: '🧸',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'จาก BTS พร้อมพงษ์ <strong>ทางออก 6</strong> เดินตาม Skywalk ตรงไปประมาณ 300–400 เมตรถึงตัวห้าง EmSphere',
+                    'ลงมาที่ <strong>ชั้น G</strong> แวะถ่ายรูปน่ารักๆ และดูขนมน้องหมีเนย'
+                ],
+                tip: 'แวะช่วงสายๆ คนยังไม่แน่นเท่าช่วงบ่าย เดินถ่ายรูปหน้าร้านและเลือกดูขนมได้สบายๆ',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Butterbear+Cafe+EmSphere'
+            },
+            {
+                id: 'phase-3',
+                time: '12:00 น.',
+                duration: 'BTS ~9 นาที + เดิน 5 นาที',
+                title: 'centralwOrld & มื้อเที่ยงแสนอร่อย',
+                subtitle: 'BTS พร้อมพงษ์ ➔ ชิดลม (ทางออก 6 หรือ 1) เดิน Skywalk 250 ม.',
+                icon: '🍽️',
+                isLunchPhase: true,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    'นั่ง BTS พร้อมพงษ์ กลับมาลง <strong>สถานีชิดลม</strong> ออก <strong>ทางออก 6 (หรือทางออก 1)</strong>',
+                    'เดิน Skywalk ราชประสงค์ประมาณ 250 เมตร (~5 นาที) เข้าตัวห้าง centralwOrld ทานมื้อเที่ยงร้านที่เลือกไว้'
+                ],
+                tip: 'ร้านอาหาร 5 จาก 6 ร้านอยู่ที่ชั้น 6 (ยกเว้น Kyoto Onimaru อยู่ชั้น 3) กดเลือกร้านในแท็บมื้อเที่ยงได้เลย!',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=centralwOrld+Bangkok'
+            },
+            {
+                id: 'phase-4',
+                time: 'ช่วงบ่าย',
+                duration: 'เดินเล่น ช้อปปิ้ง & ของหวาน',
+                title: 'ZARA • ของฝาก Kyoto Onimaru • Pancake Cafe & บ้านดิสนีย์',
+                subtitle: 'เดินไล่ชั้นใน centralwOrld เก็บครบทุกจุดเช็คอิน',
+                icon: '🏰',
+                image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80',
+                steps: [
+                    '<strong>ZARA (ชั้น 2):</strong> เดินเล่นช้อปปิ้งโซน Central Court ด้านในใกล้บันไดเลื่อน',
+                    '<strong>Kyoto Onimaru (ชั้น 3):</strong> แวะซื้อข้าวปั้นย่างญี่ปุ่นสูตรต้นตำรับกลับไปเป็นของฝาก',
+                    '<strong>Pancake Cafe (ชั้น 3):</strong> พักทานแพนเค้กนุ่มๆ ของหวานยามบ่ายที่โซน Atrium',
+                    '<strong>Pokémon Center (ชั้น 6) & บ้านดิสนีย์หน้าลาน centralwOrld:</strong> แวะดูของสะสมน่ารักๆ แล้วออกมาถ่ายรูปคู่ช่วงเย็น'
+                ],
+                tip: 'แนะนำเดินจาก ชั้น 6 ➔ ชั้น 3 ➔ ชั้น 2 ➔ ลานหน้าห้างชั้น 1 ช่วง 16:30–18:00 น. แสงถ่ายรูปสวยมาก',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Central+Court+centralwOrld'
+            }
+        ];
+
+        const lunchRestaurants = [
+            {
+                id: 'mos-burger',
+                name: 'MOS Burger',
+                floor: 'ชั้น 6',
+                zone: 'ชั้น 6 โซน B (ใกล้ Swensen\'s)',
+                tag: 'เบอร์เกอร์สไตล์ญี่ปุ่น • ทานง่าย',
+                desc: 'เบอร์เกอร์ซอสญี่ปุ่นฉ่ำๆ ขนมปังนุ่ม หรือเลือกแบบห่อผักกาดสดกรอบก็ได้',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'MOS Burger centralwOrld เมนู',
+                reviewQuery: 'MOS Burger centralwOrld รีวิว แผนที่'
+            },
+            {
+                id: 'burger-king',
+                name: 'Burger King',
+                floor: 'ชั้น 6',
+                zone: 'ชั้น 6 โซน Beacon',
+                tag: 'เนื้อย่างเปลวไฟ • อิ่มจุใจ',
+                desc: 'เบอร์เกอร์เนื้อย่างหอมกลิ่นเตาถ่าน เสิร์ฟคู่เฟรนช์ฟรายส์กรอบร้อนๆ',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'Burger King centralwOrld เมนู',
+                reviewQuery: 'Burger King centralwOrld รีวิว แผนที่'
+            },
+            {
+                id: 'kyoto-onimaru',
+                name: 'Kyoto Onimaru',
+                floor: 'ชั้น 3',
+                zone: 'ชั้น 3 โซน Nippon Avenue (Unit B331/1)',
+                tag: 'ข้าวปั้นย่างถ่าน • สไตล์เกียวโต',
+                desc: 'โอนิกิริย่างเตาถ่านหอมกรุ่น ไส้แน่นสไตล์เกียวโตแท้ๆ ทานสะดวกและอร่อยมาก',
+                image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'Kyoto Onimaru Central World เมนู',
+                reviewQuery: 'Kyoto Onimaru Central World รีวิว แผนที่'
+            },
+            {
+                id: 'omu',
+                name: 'OMU (โอมุ ข้าวห่อไข่)',
+                floor: 'ชั้น 6',
+                zone: 'ชั้น 6 โซน Beacon (ติด Sizzler, ตรงข้าม Swensen\'s)',
+                tag: 'ข้าวห่อไข่ลาวา • บรรยากาศน่ารัก',
+                desc: 'ข้าวห่อไข่สไตล์ญี่ปุ่นเนื้อนุ่มละมุน ราดซอสเดมิกลาสหรือซอสแกงกะหรี่เข้มข้น',
+                image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'OMU centralwOrld ข้าวห่อไข่ เมนู',
+                reviewQuery: 'OMU centralwOrld รีวิว แผนที่'
+            },
+            {
+                id: 'kiwamiya',
+                name: 'Kiwamiya',
+                floor: 'ชั้น 6',
+                zone: 'ชั้น 6 ห้อง B610/2 (ใกล้ Wingstop)',
+                tag: 'แฮมเบิร์กวากิว • ย่างหินร้อน',
+                desc: 'แฮมเบิร์กเนื้อวากิวฉ่ำๆ ย่างบนหินร้อนด้วยตัวเอง หอมอร่อยทุกคำ',
+                image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'Kiwamiya centralwOrld เมนู',
+                reviewQuery: 'Kiwamiya centralwOrld รีวิว แผนที่'
+            },
+            {
+                id: 'solsot',
+                name: 'Solsot (โซลสท ข้าวอบเกาหลี)',
+                floor: 'ชั้น 6',
+                zone: 'ชั้น 6 โซน Atrium (แถว Potato Corner)',
+                tag: 'ข้าวอบหม้อดินเกาหลี • อบอุ่น',
+                desc: 'ข้าวอบหม้อดินเกาหลีเสิร์ฟร้อนๆ ทานคู่เครื่องเคียงและซุปกลมกล่อม',
+                image: 'https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=80',
+                imgQuery: 'Solsot centralwOrld เมนู',
+                reviewQuery: 'Solsot centralwOrld รีวิว แผนที่'
+            }
+        ];
+
+        const highlightSpots = [
+            {
+                name: 'Butterbear Cafe at EmSphere',
+                location: 'ชั้น G ศูนย์การค้า EmSphere',
+                howToGo: 'BTS พร้อมพงษ์ ทางออก 6 เดินตาม Skywalk 300–400 ม. ถึงตัวห้าง',
+                badge: 'คาเฟ่ช่วงเช้า • 10:45 น.',
+                isSouvenir: false,
+                icon: '🧸',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'Butterbear Cafe EmSphere รูป บรรยากาศ',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Butterbear+Cafe+EmSphere'
+            },
+            {
+                name: 'Kyoto Onimaru (เกียวโต โอนิมารุ)',
+                location: 'ชั้น 3 โซน Nippon Avenue (Unit B331/1) centralwOrld',
+                howToGo: 'แวะซื้อข้าวปั้นย่างญี่ปุ่นสูตรต้นตำรับกลับไปเป็นของฝาก แพ็กเกจสวยและพกพาสะดวก',
+                badge: 'ของฝาก • ชั้น 3',
+                isSouvenir: true,
+                icon: '🍙',
+                image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'Kyoto Onimaru Central World ข้าวปั้น ของฝาก',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kyoto+Onimaru+centralwOrld'
+            },
+            {
+                name: 'ZARA centralwOrld',
+                location: 'ชั้น 2 โซน Central Court (ด้านในใกล้บันไดเลื่อน)',
+                howToGo: 'เดินลงมาชั้น 2 บริเวณโถงกลาง Central Court ใกล้บันไดเลื่อน',
+                badge: 'ช้อปปิ้ง • ชั้น 2',
+                isSouvenir: false,
+                icon: '🛍️',
+                image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'ZARA centralwOrld ชั้น 2',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=ZARA+centralwOrld'
+            },
+            {
+                name: 'Pancake Cafe',
+                location: 'ชั้น 3 โซน Atrium ศูนย์การค้า centralwOrld',
+                howToGo: 'แวะพักทานแพนเค้กนุ่มๆ ของหวานยามบ่าย ที่ชั้น 3 โซน Atrium',
+                badge: 'ของหวานยามบ่าย • ชั้น 3',
+                isSouvenir: false,
+                icon: '🥞',
+                image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'Pancake Cafe centralwOrld ชั้น 3 เมนู',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pancake+Cafe+centralwOrld'
+            },
+            {
+                name: 'Pokémon Center BANGKOK',
+                location: 'ชั้น 6 ศูนย์การค้า centralwOrld',
+                howToGo: 'ขึ้นลิฟต์หรือบันไดเลื่อนไปชั้น 6 แวะดูตุ๊กตาและของสะสมน่ารักๆ',
+                badge: 'แวะชมของสะสม • ชั้น 6',
+                isSouvenir: false,
+                icon: '⚡',
+                image: 'https://images.unsplash.com/photo-1613771404784-3a5686aa2be3?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'Pokemon Center Bangkok centralwOrld ชั้น 6',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pokemon+Center+Bangkok+centralwOrld'
+            },
+            {
+                name: 'บ้านดิสนีย์ หน้า centralwOrld',
+                location: 'ลานด้านหน้าศูนย์การค้า centralwOrld (ชั้น 1)',
+                howToGo: 'เดินออกประตูหน้าห้างฝั่งลานกิจกรรม ถ่ายรูปคู่เก็บความทรงจำช่วงเย็น (16:30–18:00 น. แสงสวยสุด)',
+                badge: 'จุดถ่ายรูปคู่ • ช่วงเย็น',
+                isSouvenir: false,
+                icon: '🏰',
+                image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80',
+                searchQuery: 'งาน Disney ลานหน้า centralwOrld รูปถ่าย',
+                mapUrl: 'https://www.google.com/maps/search/?api=1&query=Central+Court+centralwOrld'
+            }
+        ];
+
+        // ==========================================
+        // STATE & PERSISTENCE (localStorage)
+        // ==========================================
+        let completedPhases = JSON.parse(localStorage.getItem('ctw_bayou_completed')) || [];
+        let chosenLunchId = localStorage.getItem('ctw_bayou_lunch') || null;
+        let currentTab = 'route';
+
+        // ==========================================
+        // RENDER FUNCTIONS
+        // ==========================================
+        function renderTimeline() {
+            const container = document.getElementById('timeline-list');
+            container.innerHTML = '';
+
+            timelinePhases.forEach((phase) => {
+                const isDone = completedPhases.includes(phase.id);
+                const chosenRest = lunchRestaurants.find(r => r.id === chosenLunchId);
+
+                let lunchAttachment = '';
+                if (phase.isLunchPhase) {
+                    if (chosenRest) {
+                        lunchAttachment = `
+                            <div class="bg-gradient-to-r from-bayou-moss/90 to-bayou-abyss/95 border border-bayou-champagne/70 rounded-2xl p-3 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-semibold text-bayou-lime uppercase tracking-wider">♥ ร้านมื้อเที่ยงที่เลือกไว้</span>
+                                    <p class="text-sm font-bold text-bayou-champagne truncate">${chosenRest.name}</p>
+                                    <p class="text-[11px] text-bayou-ivory/85 truncate">${chosenRest.zone}</p>
+                                </div>
+                                <div class="shrink-0 flex flex-col gap-1.5">
+                                    <button onclick="switchTab('lunch')" class="bg-bayou-emerald hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/50 text-[11px] font-medium px-3 py-1.5 rounded-xl transition">
+                                        เปลี่ยนร้าน
+                                    </button>
+                                    <button onclick="clearLunch()" class="bg-bayou-abyss/80 hover:bg-bayou-emerald text-bayou-lotus border border-bayou-lotus/55 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-xmark"></i> เคลียร์
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        lunchAttachment = `
+                            <button onclick="switchTab('lunch')" class="w-full bg-bayou-abyss/80 hover:bg-bayou-abyss border border-dashed border-bayou-champagne/60 rounded-2xl p-3 text-xs text-bayou-champagne font-medium flex items-center justify-center gap-2 transition">
+                                <span>🍽️ ยังไม่ได้เลือกร้านมื้อเที่ยง — แตะเพื่อเลือกจาก 6 ร้าน</span>
+                            </button>
+                        `;
+                    }
+                }
+
+                const card = document.createElement('article');
+                card.className = `bayou-card rounded-3xl overflow-hidden transition-all duration-300 ${isDone ? 'border-bayou-mint/70 opacity-90' : ''}`;
+                card.innerHTML = `
+                    <div class="relative h-36 w-full overflow-hidden">
+                        <img src="${phase.image}" alt="${phase.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/164432/f5d061?text=centralwOrld+Trip'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bayou-abyss via-bayou-abyss/40 to-transparent"></div>
+
+                        <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-12">
+                            <span class="gold-gradient-btn text-xs font-bold px-3 py-1 rounded-full">
+                                ${phase.time}
+                            </span>
+                            <span class="bg-bayou-abyss/85 backdrop-blur-md text-bayou-mint border border-bayou-gold/40 text-[11px] px-2.5 py-1 rounded-full">
+                                ${phase.duration}
+                            </span>
+                        </div>
+
+                        <!-- Check-in Toggle Button -->
+                        <button onclick="togglePhaseCheck('${phase.id}')" aria-label="เช็คอินช่วงนี้" class="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 shadow-lg ${isDone ? 'bg-bayou-mint text-bayou-abyss ring-2 ring-bayou-champagne' : 'bg-bayou-abyss/80 text-bayou-champagne/75 border border-bayou-gold/55 hover:text-bayou-champagne'}">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </button>
+
+                        <div class="absolute bottom-3 left-4 right-4">
+                            <div class="flex items-center gap-1.5 text-[11px] text-bayou-lime font-medium mb-0.5">
+                                <span>${phase.icon}</span>
+                                <span>${phase.subtitle}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-bayou-ivory leading-snug ${isDone ? 'line-through decoration-bayou-mint/80 text-bayou-sage' : ''}">
+                                ${phase.title}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <ul class="space-y-1.5 text-xs text-bayou-ivory/90 leading-relaxed">
+                            ${phase.steps.map(st => `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-bayou-mint mt-0.5 shrink-0">✦</span>
+                                    <span>${st}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        ${lunchAttachment}
+
+                        <div class="bg-bayou-abyss/75 border border-bayou-gold/25 rounded-2xl p-2.5 text-[11px] text-bayou-sage leading-relaxed flex items-start gap-2">
+                            <span class="text-sm shrink-0">💡</span>
+                            <span>${phase.tip}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-0.5">
+                            <button onclick="togglePhaseCheck('${phase.id}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-95 ${isDone ? 'bg-bayou-mint/20 text-bayou-mint border border-bayou-mint/50' : 'gold-gradient-btn'}">
+                                ${isDone ? '✓ เช็คอินช่วงนี้เรียบร้อยแล้ว' : 'เช็คอินจุดนี้ ✨'}
+                            </button>
+                            <a href="${phase.mapUrl}" target="_blank" rel="noopener noreferrer" class="bg-bayou-emerald/90 hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/40 text-xs font-medium py-2.5 px-3.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-location-dot text-bayou-lotus"></i> แผนที่
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderLunchCards() {
+            const container = document.getElementById('lunch-cards-list');
+            container.innerHTML = '';
+
+            const chosenRest = lunchRestaurants.find(r => r.id === chosenLunchId);
+            const banner = document.getElementById('lunch-selected-banner');
+            if (chosenRest) {
+                banner.classList.remove('hidden');
+                document.getElementById('lunch-selected-name').innerText = `👑 ${chosenRest.name}`;
+                document.getElementById('lunch-selected-zone').innerText = chosenRest.zone;
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            lunchRestaurants.forEach((rest) => {
+                const isSelected = chosenLunchId === rest.id;
+                const imgUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(rest.imgQuery)}`;
+                const webUrl = `https://www.google.com/search?q=${encodeURIComponent(rest.reviewQuery)}`;
+
+                const card = document.createElement('article');
+                card.id = `lunch-card-${rest.id}`;
+                card.className = `rounded-3xl overflow-hidden transition-all duration-300 ${isSelected ? 'bayou-card-royal ring-2 ring-bayou-champagne/80' : 'bayou-card'}`;
+                card.innerHTML = `
+                    <div class="relative h-36 w-full">
+                        <img src="${rest.image}" alt="${rest.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/164432/f5d061?text=${encodeURIComponent(rest.name)}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bayou-abyss via-bayou-abyss/30 to-transparent"></div>
+
+                        <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                            <span class="bg-bayou-abyss/90 text-bayou-champagne border border-bayou-gold/50 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                                📍 ${rest.floor}
+                            </span>
+                            <span class="bg-bayou-emerald/90 text-bayou-mint text-[11px] px-2.5 py-0.5 rounded-full">
+                                ${rest.tag}
+                            </span>
+                        </div>
+
+                        ${isSelected ? `
+                            <div class="absolute top-3 right-3 gold-gradient-btn text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">
+                                👑 ร้านที่เลือก
+                            </div>
+                        ` : ''}
+
+                        <div class="absolute bottom-3 left-4 right-4">
+                            <h3 class="text-lg font-bold text-bayou-ivory leading-tight">${rest.name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <p class="text-xs font-medium text-bayou-champagne flex items-start gap-1.5">
+                            <i class="fa-solid fa-map-pin text-bayou-lotus mt-0.5"></i>
+                            <span>${rest.zone}</span>
+                        </p>
+                        <p class="text-xs text-bayou-ivory/85 leading-relaxed">
+                            ${rest.desc}
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="${imgUrl}" target="_blank" rel="noopener noreferrer" class="bg-bayou-emerald/85 hover:bg-bayou-moss text-bayou-ivory border border-bayou-gold/35 text-xs font-medium py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-images text-bayou-champagne"></i> ค้นหารูปอาหาร
+                            </a>
+                            <a href="${webUrl}" target="_blank" rel="noopener noreferrer" class="bg-bayou-emerald/85 hover:bg-bayou-moss text-bayou-ivory border border-bayou-gold/35 text-xs font-medium py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-brands fa-google text-bayou-mint"></i> รีวิว & แผนที่
+                            </a>
+                        </div>
+
+                        ${isSelected ? `
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 gold-gradient-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                    เลือกร้านนี้แล้ว ♥
+                                </div>
+                                <button onclick="clearLunch()" aria-label="เคลียร์ร้านที่เลือก" class="shrink-0 bg-bayou-abyss/80 hover:bg-bayou-emerald text-bayou-lotus border border-bayou-lotus/55 text-xs font-semibold py-2.5 px-3.5 rounded-xl flex items-center gap-1.5 transition active:scale-95">
+                                    <i class="fa-solid fa-xmark"></i> เคลียร์
+                                </button>
+                            </div>
+                        ` : `
+                            <button onclick="chooseLunch('${rest.id}')" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-95 bg-bayou-emerald hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/45">
+                                เลือกไปร้านนี้ ♥
+                            </button>
+                        `}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderSpotCards() {
+            const container = document.getElementById('spots-cards-list');
+            container.innerHTML = '';
+
+            highlightSpots.forEach((spot) => {
+                const imgSearchUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(spot.searchQuery)}`;
+                const card = document.createElement('article');
+                card.className = `rounded-3xl overflow-hidden ${spot.isSouvenir ? 'bayou-card-royal' : 'bayou-card'}`;
+                card.innerHTML = `
+                    <div class="relative h-36 w-full">
+                        <img src="${spot.image}" alt="${spot.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x400/164432/f5d061?text=${encodeURIComponent(spot.name)}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bayou-abyss via-bayou-abyss/35 to-transparent"></div>
+
+                        <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                            <span class="bg-bayou-abyss/90 text-bayou-mint border border-bayou-gold/45 text-[11px] font-medium px-3 py-1 rounded-full">
+                                ${spot.icon} ${spot.badge}
+                            </span>
+                            ${spot.isSouvenir ? `
+                                <span class="gold-gradient-btn text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                                    🎁 ของฝาก
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="absolute bottom-3 left-4 right-4">
+                            <h3 class="text-base font-bold text-bayou-ivory leading-snug">${spot.name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-2.5">
+                        <p class="text-xs font-semibold text-bayou-champagne flex items-start gap-1.5">
+                            <i class="fa-solid fa-location-crosshairs text-bayou-lotus mt-0.5"></i>
+                            <span>${spot.location}</span>
+                        </p>
+                        <p class="text-xs text-bayou-ivory/85 leading-relaxed">
+                            <strong>รายละเอียด:</strong> ${spot.howToGo}
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <a href="${imgSearchUrl}" target="_blank" rel="noopener noreferrer" class="bg-bayou-emerald/90 hover:bg-bayou-moss text-bayou-champagne border border-bayou-gold/40 text-xs font-medium py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-regular fa-images text-bayou-mint"></i> ดูรูปบรรยากาศ
+                            </a>
+                            <a href="${spot.mapUrl}" target="_blank" rel="noopener noreferrer" class="gold-gradient-btn text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-map-location-dot"></i> เปิด Google Maps
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // INTERACTIONS & NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-tab-active');
+                btn.classList.add('text-bayou-sage/80');
+                btn.querySelector('span').classList.remove('font-semibold');
+                btn.querySelector('span').classList.add('font-medium');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.add('nav-tab-active');
+            activeBtn.classList.remove('text-bayou-sage/80');
+            activeBtn.querySelector('span').classList.remove('font-medium');
+            activeBtn.querySelector('span').classList.add('font-semibold');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePhaseCheck(phaseId) {
+            if (completedPhases.includes(phaseId)) {
+                completedPhases = completedPhases.filter(id => id !== phaseId);
+                showToast('ยกเลิกการเช็คอินช่วงนี้แล้ว');
+            } else {
+                completedPhases.push(phaseId);
+                burstMagicSparkles();
+                if (completedPhases.length === timelinePhases.length) {
+                    openCelebrationModal(true);
+                } else {
+                    showToast('เช็คอินช่วงนี้เรียบร้อยแล้วนะ 💚✨');
+                }
+            }
+            localStorage.setItem('ctw_bayou_completed', JSON.stringify(completedPhases));
+            updateTopProgress();
+            renderTimeline();
+        }
+
+        function chooseLunch(restId) {
+            if (chosenLunchId === restId) {
+                chosenLunchId = null;
+                localStorage.removeItem('ctw_bayou_lunch');
+                updateTopProgress();
+                renderLunchCards();
+                renderTimeline();
+                showToast('ยกเลิกการเลือกร้านมื้อเที่ยงแล้ว');
+                return;
+            }
+            chosenLunchId = restId;
+            localStorage.setItem('ctw_bayou_lunch', restId);
+            const rest = lunchRestaurants.find(r => r.id === restId);
+            burstMagicSparkles();
+            updateTopProgress();
+            renderLunchCards();
+            renderTimeline();
+            if (rest) {
+                showToast(`เลือก "${rest.name}" เป็นมื้อเที่ยงแล้ว ♥`);
+            }
+        }
+
+        function clearLunch() {
+            if (!chosenLunchId) return;
+            chosenLunchId = null;
+            localStorage.removeItem('ctw_bayou_lunch');
+            updateTopProgress();
+            renderLunchCards();
+            renderTimeline();
+            showToast('เคลียร์ร้านมื้อเที่ยงแล้ว เลือกใหม่ได้เลยนะ ✨');
+        }
+
+        function spinStarRandomizer() {
+            const banner = document.getElementById('lunch-selected-banner');
+            const nameEl = document.getElementById('lunch-selected-name');
+            const zoneEl = document.getElementById('lunch-selected-zone');
+            banner.classList.remove('hidden');
+
+            let step = 0;
+            const interval = setInterval(() => {
+                const temp = lunchRestaurants[Math.floor(Math.random() * lunchRestaurants.length)];
+                nameEl.innerText = `✨ ${temp.name}`;
+                zoneEl.innerText = temp.zone;
+                step++;
+                if (step > 12) {
+                    clearInterval(interval);
+                    const winner = lunchRestaurants[Math.floor(Math.random() * lunchRestaurants.length)];
+                    chooseLunch(winner.id);
+                    const targetCard = document.getElementById(`lunch-card-${winner.id}`);
+                    if (targetCard) {
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }, 70);
+        }
+
+        function updateTopProgress() {
+            const total = timelinePhases.length;
+            const count = completedPhases.length;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('progress-badge').innerText = `${count} / ${total} จุด`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const headerLunchLabel = document.getElementById('header-lunch-label');
+            const chosenRest = lunchRestaurants.find(r => r.id === chosenLunchId);
+            if (chosenRest) {
+                headerLunchLabel.innerText = `${chosenRest.name} (${chosenRest.floor})`;
+            } else {
+                headerLunchLabel.innerText = 'ยังไม่ได้เลือก (แตะเพื่อเลือก ➔)';
+            }
+        }
+
+        function resetAllProgress() {
+            completedPhases = [];
+            chosenLunchId = null;
+            localStorage.removeItem('ctw_bayou_completed');
+            localStorage.removeItem('ctw_bayou_lunch');
+            updateTopProgress();
+            renderTimeline();
+            renderLunchCards();
+            showToast('รีเซ็ตข้อมูลเช็คอินทั้งหมดแล้ว');
+        }
+
+        function openCelebrationModal(isAllDone) {
+            const modal = document.getElementById('celebration-modal');
+            const titleEl = document.getElementById('modal-title');
+            const subEl = document.getElementById('modal-subtitle');
+
+            if (isAllDone) {
+                titleEl.innerText = 'เช็คอินครบทุกจุดหมายแล้ว! 🎉💚';
+                subEl.innerText = 'ขอบคุณที่ร่วมเดินทางไปด้วยกันในวันนี้นะ ทุกช่วงเวลาที่ centralwOrld และ EmSphere พิเศษมากๆ เลย ✨';
+            } else {
+                titleEl.innerText = 'ขอให้เป็นวันที่น่ารักที่สุดของเราสองคน 💚';
+                subEl.innerText = 'ทุกก้าวที่เดินไปด้วยกันในวันนี้คือความทรงจำแสนพิเศษ ขอให้รอยยิ้มและดวงดาวส่องสว่างตลอดทั้งทริปเลยนะ ✨';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            burstMagicSparkles();
+        }
+
+        function closeCelebrationModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('celebration-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function sprinkleFireflies() {
+            const layer = document.getElementById('fireflies-layer');
+            for (let i = 0; i < 6; i++) {
+                const orb = document.createElement('div');
+                orb.className = 'firefly-orb w-2 h-2';
+                orb.style.top = `${Math.random() * 85 + 5}%`;
+                orb.style.left = `${Math.random() * 90 + 5}%`;
+                orb.style.animationDuration = `${4 + Math.random() * 3}s`;
+                layer.appendChild(orb);
+                setTimeout(() => orb.remove(), 9000);
+            }
+            burstMagicSparkles();
+            showToast('โปรยละอองหิ่งห้อยเพิ่มความสว่างไสวแล้ว ✨');
+        }
+
+        function burstMagicSparkles() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 62,
+                    origin: { y: 0.65 },
+                    colors: ['#f5d061', '#6ee7b7', '#a3e635', '#f7b2c4']
+                });
+            }
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.innerText = message;
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        window.onload = function() {
+            updateTopProgress();
+            renderTimeline();
+            renderLunchCards();
+            renderSpotCards();
+        };
+    </script>
+</body>
+</html>
